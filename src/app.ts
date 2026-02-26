@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import swaggerUi from 'swagger-ui-express';
 import swaggerJsdoc from 'swagger-jsdoc';
+import tasksRoutes from './routes/tasks.routes.js';
 
 dotenv.config();
 
@@ -27,11 +28,13 @@ const swaggerOptions: swaggerJsdoc.Options = {
       },
     ],
   },
-  apis: ['./src/app.ts'], // Path to the API docs
+  apis: ['./src/app.ts', './src/routes/*.routes.ts'], // Path to the API docs
 };
 
 const swaggerSpec = swaggerJsdoc(swaggerOptions);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+app.use('/tasks', tasksRoutes);
 
 /**
  * @openapi
