@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { tasksController } from '../controllers/tasks.controller.js';
+import { authMiddleware } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
@@ -78,6 +79,8 @@ const router = Router();
  *   post:
  *     summary: Create a new task
  *     tags: [Tasks]
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -102,7 +105,7 @@ const router = Router();
  *               $ref: '#/components/schemas/Task'
  */
 router.get('/', tasksController.getByFilter);
-router.post('/', tasksController.create);
+router.post('/', authMiddleware, tasksController.create);
 
 /**
  * @openapi
@@ -129,6 +132,8 @@ router.post('/', tasksController.create);
  *   put:
  *     summary: Update a task
  *     tags: [Tasks]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -157,6 +162,8 @@ router.post('/', tasksController.create);
  *   delete:
  *     summary: Delete a task
  *     tags: [Tasks]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -171,7 +178,7 @@ router.post('/', tasksController.create);
  *         description: Task not found
  */
 router.get('/:id', tasksController.getById);
-router.put('/:id', tasksController.update);
-router.delete('/:id', tasksController.delete);
+router.put('/:id', authMiddleware, tasksController.update);
+router.delete('/:id', authMiddleware, tasksController.delete);
 
 export default router;
